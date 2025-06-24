@@ -6,9 +6,11 @@ const config = require('./config/config')
 const authRouter = require('./routes/authRoutes')
 const bookRouter = require('./routes/bookRouter')
 const protectRoute = require('./middleware/authMiddleware')
+const jobs = require('./config/cron')
 
 const app = express()
 
+jobs.start()
 app.use(express.json())
 app.use(cors())
 
