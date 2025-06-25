@@ -12,7 +12,7 @@ const protectRoute = async (req, res, next) => {
         const token = authHeader.replace('Bearer ', '')
         const decoded = jwt.verify(token, jwtSecret)
 
-        const user = await User.findById(decoded.userId).select("-password")
+        const user = await User.findById(decoded.id).select("-password")
 
         if (!user) {
             return res.status(401).json({ message: "Token is not valid" })
