@@ -27,11 +27,19 @@ const registerController = async (req, res) => {
             return res.status(400).json({ message: "User already exists" });
         }
 
+        function getRandomHexColor() {
+            return Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+        }
+
+        const bgColor = getRandomHexColor();
+        const avatarUrl = `https://ui-avatars.com/api/?background=${bgColor}&color=fff&name=${username}`;
+
         const newUser = new User({
             username,
             email,
             password,
-            profileImage: `https://avatar.iran.liara.run/username?username=${username}`,
+            profileImage: avatarUrl,
+            // profileImage: `https://avatar.iran.liara.run/username?username=${username}`,
         });
 
         await newUser.save();
